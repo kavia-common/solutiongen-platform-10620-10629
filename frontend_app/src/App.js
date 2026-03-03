@@ -1,34 +1,21 @@
 import React, { useEffect, useState } from "react";
-import logo from "./logo.svg";
 import "./App.css";
-import LoadingPage from "./LoadingPage";
 
 // PUBLIC_INTERFACE
 function App() {
   /** Root application component. */
   const [theme, setTheme] = useState("light");
-  const [isLoading, setIsLoading] = useState(true);
 
   // Effect to apply theme to document element
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
-  // Simulated initial loading state (e.g., bootstrapping/config fetch).
-  useEffect(() => {
-    const t = window.setTimeout(() => setIsLoading(false), 900);
-    return () => window.clearTimeout(t);
-  }, []);
-
   // PUBLIC_INTERFACE
   const toggleTheme = () => {
     /** Toggle between light and dark themes. */
     setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
   };
-
-  if (isLoading) {
-    return <LoadingPage />;
-  }
 
   return (
     <div className="App">
@@ -40,16 +27,8 @@ function App() {
         >
           {theme === "light" ? "🌙 Dark" : "☀️ Light"}
         </button>
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <p>
-          Current theme: <strong>{theme}</strong>
-        </p>
-        <a className="App-link" href="https://reactjs.org" target="_blank" rel="noopener noreferrer">
-          Learn React
-        </a>
+
+        <h1>Demo On Demand</h1>
       </header>
     </div>
   );
